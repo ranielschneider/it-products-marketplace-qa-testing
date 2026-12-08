@@ -1,0 +1,388 @@
+{
+  "info": {
+    "name": "IT Products Marketplace API — Starter Collection",
+    "description": "Starter Postman collection for API testing. Configure collection variables and replace endpoint placeholders using the actual Swagger/OpenAPI contract before execution. No API endpoint paths or expected status codes are assumed.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Products — Read",
+      "item": [
+        {
+          "name": "API-TC-001 — Get products",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{productsEndpoint}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Response time is within configured threshold', function () {",
+                  "  const threshold = Number(pm.collectionVariables.get('maxResponseTimeMs') || 3000);",
+                  "  pm.expect(pm.response.responseTime).to.be.below(threshold);",
+                  "});",
+                  "pm.test('Response has a JSON content type when a body is returned', function () {",
+                  "  if (pm.response.text().length > 0) {",
+                  "    pm.expect(pm.response.headers.get('Content-Type') || '').to.include('application/json');",
+                  "  }",
+                  "});",
+                  "// Add the exact expected status and schema assertions from the API contract."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-TC-002 — Get product by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{productsEndpoint}}/{{productId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Response time is within configured threshold', function () {",
+                  "  const threshold = Number(pm.collectionVariables.get('maxResponseTimeMs') || 3000);",
+                  "  pm.expect(pm.response.responseTime).to.be.below(threshold);",
+                  "});",
+                  "// Assert the returned ID and documented status after confirming the API contract."
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Products — Create and Validate",
+      "item": [
+        {
+          "name": "API-TC-003 — Create product (valid payload)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{validProductPayload}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{productsEndpoint}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Response time is within configured threshold', function () {",
+                  "  const threshold = Number(pm.collectionVariables.get('maxResponseTimeMs') || 3000);",
+                  "  pm.expect(pm.response.responseTime).to.be.below(threshold);",
+                  "});",
+                  "// Add the exact creation status and response schema assertions from Swagger/OpenAPI.",
+                  "// If the response returns an ID, save it only after confirming the response contract."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-TC-004 — Create product (missing required field)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{missingFieldProductPayload}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{productsEndpoint}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Assert the documented validation status and error schema.",
+                  "// Follow with a GET/list request to confirm no invalid resource was created."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-TC-005 — Create product (invalid field type)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{invalidTypeProductPayload}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{productsEndpoint}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Assert the documented validation status and error schema.",
+                  "// Confirm that the invalid resource was not persisted."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-TC-006 — Create product (malformed JSON)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"name\": \"invalid-json\", ",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{productsEndpoint}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Assert the documented malformed-request status and error response.",
+                  "// Confirm that no resource was created."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "API-TC-007 — Create duplicate product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{duplicateProductPayload}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{productsEndpoint}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Assert the documented duplicate policy (for example, conflict or validation).",
+                  "// Do not assume HTTP 409 unless the API contract specifies it."
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Products — Authorization",
+      "item": [
+        {
+          "name": "API-TC-009 — Protected request without credentials",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{protectedEndpoint}}",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Use only for an endpoint confirmed as protected.",
+                  "// Assert the exact unauthenticated response defined by the API contract."
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Products — Not Found",
+      "item": [
+        {
+          "name": "API-TC-010 — Get non-existent product",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{productsEndpoint}}/{{nonExistentProductId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Assert the documented not-found status and error schema."
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://REPLACE-WITH-AUTHORIZED-TEST-HOST",
+      "type": "string"
+    },
+    {
+      "key": "productsEndpoint",
+      "value": "/REPLACE-WITH-PRODUCTS-PATH",
+      "type": "string"
+    },
+    {
+      "key": "productId",
+      "value": "REPLACE-WITH-EXISTING-ID",
+      "type": "string"
+    },
+    {
+      "key": "nonExistentProductId",
+      "value": "REPLACE-WITH-NON-EXISTENT-ID",
+      "type": "string"
+    },
+    {
+      "key": "protectedEndpoint",
+      "value": "/REPLACE-WITH-PROTECTED-PATH",
+      "type": "string"
+    },
+    {
+      "key": "validProductPayload",
+      "value": "{\"name\":\"Test product\",\"price\":10}",
+      "type": "string"
+    },
+    {
+      "key": "missingFieldProductPayload",
+      "value": "{\"price\":10}",
+      "type": "string"
+    },
+    {
+      "key": "invalidTypeProductPayload",
+      "value": "{\"name\":\"Test product\",\"price\":\"not-a-number\"}",
+      "type": "string"
+    },
+    {
+      "key": "duplicateProductPayload",
+      "value": "{\"name\":\"Existing test product\",\"price\":10}",
+      "type": "string"
+    },
+    {
+      "key": "maxResponseTimeMs",
+      "value": "3000",
+      "type": "string"
+    }
+  ]
+}
