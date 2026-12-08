@@ -10,7 +10,7 @@ The assessment focused on:
 
 - Product creation and form validation
 - Quantity and input-field validation
-- Product listing and detail-page behavior
+- Product listing and detail-page behaviour
 - User authentication and access control
 - UI feedback and error messages
 
@@ -18,9 +18,7 @@ Visual regression, performance, and accessibility checks were also carried out; 
 
 ## Key Findings
 
-The assessment documented:
-
-- 7 bug reports covering form validation, inconsistent success/error feedback, product creation, and access-control behavior.
+- 7 bug reports covering form validation, inconsistent success/error feedback, product creation, and access-control behaviour.
 - 1 improvement suggestion related to product-list pagination.
 
 Severity levels are provisional and should be confirmed through further reproduction and impact analysis. Authentication-related findings and potentially related validation defects require additional retesting.
@@ -30,31 +28,36 @@ Severity levels are provisional and should be confirmed through further reproduc
 ```text
 .
 ├── README.md
-├── test-plan/
-├── test-cases/
+├── QA_Test_Report_IT_Products_Marketplace.docx
 ├── bug-reports/
-├── improvement-suggestions/
-└── reports/
+│   ├── BUG-001.md
+│   ├── BUG-002.md
+│   ├── BUG-003.md
+│   ├── BUG-004.md
+│   ├── BUG-005.md
+│   ├── BUG-006.md
+│   └── BUG-007.md
+└── improvement-suggestions/
+    └── MEL-001.md
 ```
 
 ## Bug Report Format
 
-Each defect should include:
+Each defect report includes:
 
 - ID and title
-- Environment (when known)
-- Preconditions
+- Area and preconditions
 - Steps to reproduce
 - Expected result
 - Actual result
-- Severity and priority
-- Evidence (where available)
+- Provisional severity and priority
+- Evidence status and retest notes
 
 ## Testing Approach
 
 Testing was performed from an end-user perspective, combining exploratory testing with focused checks of forms, workflows, validation rules, and access restrictions.
 
-Findings are documented as observed behavior. No claim is made that the application was developed by the author or that it represents a production environment.
+Findings are documented as observed behaviour. No claim is made that the application was developed by the author or that it represents a production environment.
 
 ## Notes and Limitations
 
@@ -62,6 +65,7 @@ Findings are documented as observed behavior. No claim is made that the applicat
 - Severity assessments are preliminary.
 - Related findings should be retested to determine whether they share the same root cause.
 - Visual, performance, and accessibility results need supporting evidence before being reported as passed or failed.
+- Screenshots and request/response evidence have not yet been added.
 
 ## Author
 
