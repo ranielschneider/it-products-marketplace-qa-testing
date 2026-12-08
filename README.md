@@ -29,6 +29,10 @@ Severity levels are provisional and should be confirmed through further reproduc
 .
 ├── README.md
 ├── QA_Test_Report_IT_Products_Marketplace.docx
+├── test-plan/
+│   └── test-plan.md
+├── test-cases/
+│   └── test-cases.md
 ├── bug-reports/
 │   ├── BUG-001.md
 │   ├── BUG-002.md
@@ -40,6 +44,13 @@ Severity levels are provisional and should be confirmed through further reproduc
 └── improvement-suggestions/
     └── MEL-001.md
 ```
+
+## Test Documentation
+
+- [Test Plan](test-plan/test-plan.md)
+- [Test Cases](test-cases/test-cases.md)
+
+The test cases are specifications and remain marked **Not Run** until execution results and evidence are recorded.
 
 ## Bug Report Format
 
