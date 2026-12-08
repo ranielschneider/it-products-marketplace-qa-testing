@@ -33,6 +33,11 @@ Severity levels are provisional and should be confirmed through further reproduc
 │   └── test-plan.md
 ├── test-cases/
 │   └── test-cases.md
+├── api-testing/
+│   ├── api-test-plan.md
+│   └── api-test-cases.md
+├── postman/
+│   └── marketplace-api-starter.postman_collection.json
 ├── bug-reports/
 │   ├── BUG-001.md
 │   ├── BUG-002.md
@@ -51,6 +56,14 @@ Severity levels are provisional and should be confirmed through further reproduc
 - [Test Cases](test-cases/test-cases.md)
 
 The test cases are specifications and remain marked **Not Run** until execution results and evidence are recorded.
+
+## API Testing
+
+- [API Test Plan](api-testing/api-test-plan.md)
+- [API Test Cases](api-testing/api-test-cases.md)
+- [Postman Starter Collection](postman/marketplace-api-starter.postman_collection.json)
+
+The Postman collection is a configurable starter template. Confirm the API contract and replace endpoint placeholders before execution; expected status codes are not assumed.
 
 ## Bug Report Format
 
